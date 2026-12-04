@@ -1,0 +1,34 @@
+{
+  "consultations": 43,
+  "medication_mentions": 175,
+  "med_recall_pooled": {
+    "none": 0.7542857142857143,
+    "meds": 0.9257142857142857,
+    "placebo": 0.7771428571428571
+  },
+  "missed_mentions": {
+    "none": 43,
+    "meds": 13,
+    "placebo": 39
+  },
+  "meds_minus_none_CI": [
+    0.09458267090620032,
+    0.25258156791661945
+  ],
+  "meds_minus_placebo_CI": [
+    0.0684888964519697,
+    0.2229763378916765
+  ],
+  "p_meds_gt_placebo": 0.007524292797771067,
+  "p_meds_gt_none": 0.0012188168184964273,
+  "other_clinical_term_recall": {
+    "none": 0.9515418502202643,
+    "meds": 0.9427312775330396,
+    "placebo": 0.9361233480176211
+  },
+  "wer": {
+    "none": 0.13695981687134592,
+    "meds": 0.15711324898691495,
+    "placebo": 0.15607696352893866
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "consultations": 57,
+  "term_occurrences": 1195,
+  "recall_mean": {
+    "none": 0.9293637926626637,
+    "own": 0.9190501423127259,
+    "mismatched": 0.9226567415513452
+  },
+  "wer": {
+    "none": 0.13465400016439835,
+    "own": 0.1455747484117944,
+    "mismatched": 0.14516375251001068
+  },
+  "H5_own_vs_mismatched_p": 0.8922197236346504,
+  "H6_own_vs_none_p": 0.9657951497545372,
+  "guard_wer_delta_points": 1.0920748247396057,
+  "guard_pass": false
+}

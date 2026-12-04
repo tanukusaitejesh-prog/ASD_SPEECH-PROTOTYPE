@@ -1,0 +1,11 @@
+faster-whisper==1.2.1
+ctranslate2==4.9.2
+jiwer==4.0.0
+whisper-normalizer
+wordfreq==3.1.1
+numpy
+pandas
+scipy
+scikit-learn
+soundfile
+requests

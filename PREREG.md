@@ -118,3 +118,6 @@ reported unchanged.
 
 The E2 secondary LLM classifier was not run: the Groq free-tier daily token quota was
 spent on the retrieval work in Keel.
+
+**Deviation (2026-12-05).** `distil-large-v3` was not run: the 4 GB GPU laptop ran out of disk
+space for another model download. All other pre-registered runs were completed.

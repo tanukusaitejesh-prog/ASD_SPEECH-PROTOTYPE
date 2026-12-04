@@ -1,0 +1,59 @@
+{
+  "pauses": 7725,
+  "turn_ends": 2506,
+  "holds": 5219,
+  "consultations": 57,
+  "classifier_auroc": 0.7301486587392404,
+  "silence_cutin": 0.24774861084498948,
+  "silence_delay_ms": 700.0,
+  "hybrid_cutin": 0.22034872580954207,
+  "hybrid_delay_ms": 692.3383878691142,
+  "relative_reduction": 0.1105955143078113,
+  "abs_diff_ci": [
+    0.01853376034086185,
+    0.036499068946855354
+  ],
+  "rel_reduction_ci": [
+    0.07651494660671639,
+    0.14324106905279044
+  ],
+  "human_gap_ms_median": 235.90820626548492,
+  "human_gap_ms_iqr": [
+    24.293079720656863,
+    655.003008422284
+  ],
+  "hold_pause_ms_median": 355.99999999999454,
+  "policies": [
+    {
+      "fold": 0,
+      "t_fast": 600,
+      "t_slow": 1000,
+      "theta": 0.25
+    },
+    {
+      "fold": 1,
+      "t_fast": 600,
+      "t_slow": 1000,
+      "theta": 0.25
+    },
+    {
+      "fold": 2,
+      "t_fast": 600,
+      "t_slow": 1000,
+      "theta": 0.25
+    },
+    {
+      "fold": 3,
+      "t_fast": 600,
+      "t_slow": 1200,
+      "theta": 0.2
+    },
+    {
+      "fold": 4,
+      "t_fast": 600,
+      "t_slow": 1000,
+      "theta": 0.25
+    }
+  ],
+  "H4_pass": false
+}
