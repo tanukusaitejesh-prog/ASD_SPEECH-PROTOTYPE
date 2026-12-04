@@ -12,11 +12,37 @@ from pathlib import Path
 import requests
 
 
+def load_audio(path: Path):
+    """16 kHz mono float32. PriMock57 is already 16 kHz WAV, so no resampling (and no PyAV)."""
+    import numpy as np
+    import soundfile as sf
+
+    audio, sr = sf.read(str(path), dtype="float32")
+    assert sr == 16000, f"{path} is {sr} Hz"
+    return audio if audio.ndim == 1 else np.mean(audio, axis=1)
+
+
+def _add_cuda_dlls() -> None:
+    """On Windows, CUDA libraries from the nvidia-* pip wheels must be added explicitly."""
+    if os.name != "nt":
+        return
+    import importlib.util
+
+    spec = importlib.util.find_spec("nvidia")
+    for root in (spec.submodule_search_locations or []) if spec else []:
+        for sub in ("cublas", "cudnn", "cuda_nvrtc"):
+            d = Path(root) / sub / "bin"
+            if d.is_dir():
+                os.add_dll_directory(str(d))
+                os.environ["PATH"] = str(d) + os.pathsep + os.environ["PATH"]
+
+
 class LocalWhisper:
     """faster-whisper (CTranslate2) on the local GPU."""
 
     def __init__(self, name: str, device: str = "cuda", compute_type: str = "int8_float16",
                  batched: bool = True, batch_size: int = 8):
+        _add_cuda_dlls()
         from faster_whisper import BatchedInferencePipeline, WhisperModel
 
         self.name = name
@@ -25,12 +51,13 @@ class LocalWhisper:
         self.batch_size = batch_size
 
     def transcribe(self, path: Path, vad: bool = True, hotwords: str | None = None) -> dict:
+        audio = load_audio(path)
         t0 = time.perf_counter()
         kw = dict(language="en", beam_size=5, word_timestamps=True, hotwords=hotwords)
         if self.batched is not None:
-            segments, _ = self.batched.transcribe(str(path), batch_size=self.batch_size, **kw)
+            segments, _ = self.batched.transcribe(audio, batch_size=self.batch_size, **kw)
         else:
-            segments, _ = self.model.transcribe(str(path), vad_filter=vad, **kw)
+            segments, _ = self.model.transcribe(audio, vad_filter=vad, **kw)
         words, texts = [], []
         for seg in segments:  # generator: decoding happens here
             texts.append(seg.text)
@@ -54,11 +81,18 @@ class GroqWhisper:
                 "response_format": "verbose_json", "timestamp_granularities[]": "word"}
         if hotwords:
             data["prompt"] = hotwords
+        upload, mime = path, "audio/wav"
+        if path.stat().st_size > 24_000_000:  # free-tier upload cap is 25 MB: send lossless FLAC
+            import soundfile as sf
+            upload = Path(os.environ.get("TMP", ".")) / (path.stem + ".flac")
+            audio, sr = sf.read(str(path))
+            sf.write(str(upload), audio, sr, format="FLAC")
+            mime = "audio/flac"
         for attempt in range(8):
-            with open(path, "rb") as f:
+            with open(upload, "rb") as f:
                 t0 = time.perf_counter()
                 r = requests.post(self.URL, headers={"Authorization": f"Bearer {self.key}"},
-                                  data=data, files={"file": (path.name, f, "audio/wav")},
+                                  data=data, files={"file": (upload.name, f, mime)},
                                   timeout=600)
                 elapsed = time.perf_counter() - t0
             if r.status_code == 429 or r.status_code >= 500:

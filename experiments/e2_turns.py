@@ -11,7 +11,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from faster_whisper.audio import decode_audio
 from faster_whisper.vad import VadOptions, get_speech_timestamps
 from sklearn.compose import ColumnTransformer
 from sklearn.feature_extraction.text import CountVectorizer
@@ -20,6 +19,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from clinspeech.data import load_consultations
+from clinspeech.stt import load_audio
 from clinspeech.text import normalize
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,7 +50,7 @@ def tokens_before(words, t: float, k: int = 4) -> str:
 
 
 def pauses_for(c) -> list[dict]:
-    audio = decode_audio(str(c.audio["patient"]), sampling_rate=SR)
+    audio = load_audio(c.audio["patient"])
     segs = get_speech_timestamps(audio, VadOptions(min_silence_duration_ms=100, speech_pad_ms=30))
     segs = [(s["start"] / SR, s["end"] / SR) for s in segs]
     doc_onsets = sorted(u.start for u in c.utterances["doctor"] if not is_backchannel(u.text))

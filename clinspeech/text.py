@@ -54,3 +54,29 @@ def term_counts(ref: str, hyp: str, terms: set[str]) -> tuple[int, int]:
     total = sum(r[t] for t in terms)
     hits = sum(min(r[t], h[t]) for t in terms)
     return hits, total
+
+
+# ---------------------------------------------------------------------------
+# Exploratory additions (amendment 1, after E1 was run; see PREREG.md)
+# ---------------------------------------------------------------------------
+from pathlib import Path as _Path
+
+MED_NAMES = {
+    w.strip() for w in (_Path(__file__).with_name("meds.txt")).read_text().splitlines()
+    if w.strip() and not w.startswith("#")
+}
+# Spelling variants the Whisper normaliser leaves apart: the transcribers wrote "OK",
+# "alright" and British "mum"; Whisper writes "okay", "all right", "mom".
+_VARIANTS = {"ok": "okay", "alright": "all right", "mum": "mom"}
+
+
+def normalize_v2(text: str) -> str:
+    return " ".join(_VARIANTS.get(w, w) for w in normalize(text).split())
+
+
+def reference_v2(c: Consultation, channel: str) -> str:
+    return normalize_v2(" ".join(u.text for u in c.utterances[channel]))
+
+
+def med_terms(c: Consultation) -> set[str]:
+    return clinical_terms(c) & MED_NAMES

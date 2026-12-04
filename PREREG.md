@@ -98,4 +98,23 @@ placebo for "any medical words").
 
 ## Amendments
 
-(none yet)
+**Amendment 1 (2026-12-04, after the first E1 runs were scored; exploratory, not tests).**
+Reading the alignments of `large-v3-turbo` showed two things the pre-registered metrics
+hide, so three exploratory analyses are added. The pre-registered numbers are still
+reported unchanged.
+
+1. *Spelling variants.* 1,495 substitutions were "ok" -> "okay" (the transcribers wrote
+   "OK"); "alright"/"all right" and British "mum"/"mom" add more. A second WER maps
+   these three variants before scoring.
+2. *Medication names.* Missed clinical terms were mostly drug names (Clenil 13 of 13
+   missed). The 31 named drugs and branded products among the 260 clinical terms were
+   hand-labelled in `clinspeech/meds.txt` (drug classes left out), and medication-name
+   recall is reported next to the recall of the other clinical terms.
+3. *E4, medication context.* The same design as E3, but the hotwords are the
+   medication names in the clinician's note (48 of 57 consultations have any), with a
+   placebo of another consultation's medication list. The note is written during or
+   after the call, so this is an **upper bound** for an agent that holds the patient's
+   medication list from prior records, not a deployable condition.
+
+The E2 secondary LLM classifier was not run: the Groq free-tier daily token quota was
+spent on the retrieval work in Keel.

@@ -1,0 +1,34 @@
+# Medication names among the clinical terms (hand-labelled 2026-12-04, after E1 was run; exploratory).
+# Named drugs and branded products only; drug classes (antihistamines, steroids, diuretics,
+# emollients, probiotics) and the ambiguous "halls" are left out.
+amlodipine
+amoxicillin
+aspirin
+betnovate
+bisoprolol
+cetirizine
+clenil
+clindamycin
+diarolyte
+diprobase
+epipen
+furosemide
+hydrocortisone
+ibuprofen
+implanon
+lisinopril
+losartan
+mebeverine
+melatonin
+metformin
+methotrexate
+microgynon
+nitrofurantoin
+paracetamol
+penicillin
+rennies
+salbutamol
+sertraline
+thyroxine
+ventolin
+xanax
