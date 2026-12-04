@@ -19,11 +19,10 @@ Real-time factor = audio seconds / wall-clock seconds (higher is faster).
 | groq_whisper-large-v3-turbo_vad-on | 20 | 15.2 (12.7-18.2) | 5.2 / 7.4 / 2.6 | 12.6 | 19.2 | 93.1 (88.3-96.9) | 245 | 165x | $0.040 |
 | groq_whisper-large-v3_vad-on | 20 | 15.3 (12.5-18.6) | 5.4 / 7.5 / 2.5 | 12.5 | 19.5 | 91.0 (86.2-95.9) | 245 | 140x | $0.111 |
 | local_large-v3-turbo_vad-on | 20 | 14.5 (11.8-17.8) | 4.7 / 8.0 / 1.8 | 11.9 | 18.4 | 92.7 (89.2-95.6) | 245 | 65x | local GPU |
-| local_large-v3_vad-on | 6 | 16.1 (10.4-21.5) | 4.1 / 10.3 / 1.8 | 13.8 | 18.4 | 95.2 (85.7-100.0) | 104 | 15x | local GPU |
-| local_small.en_vad-off_seq | 20 | 15.7 (13.7-17.8) | 6.1 / 7.4 / 2.3 | 15.2 | 16.5 | 85.7 (80.0-91.0) | 245 | 36x | local GPU |
-| local_small.en_vad-on | 20 | 15.4 (12.2-19.2) | 5.1 / 8.4 / 1.9 | 12.0 | 20.3 | 88.2 (83.3-93.6) | 245 | 72x | local GPU |
-| local_small.en_vad-on_seq | 20 | 14.4 (12.6-16.2) | 5.4 / 6.8 / 2.2 | 13.1 | 16.4 | 87.3 (82.9-91.6) | 245 | 43x | local GPU |
-| local_tiny.en_vad-on | 20 | 21.4 (17.7-25.6) | 9.4 / 9.3 / 2.7 | 19.0 | 25.1 | 73.9 (64.1-82.3) | 245 | 223x | local GPU |
+| local_small.en_vad-off_seq | 20 | 15.7 (13.8-17.8) | 6.1 / 7.4 / 2.3 | 15.2 | 16.5 | 85.7 (80.0-90.9) | 245 | 36x | local GPU |
+| local_small.en_vad-on | 20 | 15.4 (12.2-19.3) | 5.1 / 8.4 / 1.9 | 12.0 | 20.3 | 88.2 (83.4-93.7) | 245 | 72x | local GPU |
+| local_small.en_vad-on_seq | 20 | 14.4 (12.5-16.3) | 5.4 / 6.8 / 2.2 | 13.1 | 16.4 | 87.3 (83.1-91.7) | 245 | 43x | local GPU |
+| local_tiny.en_vad-on | 20 | 21.4 (17.6-25.5) | 9.4 / 9.3 / 2.7 | 19.0 | 25.1 | 73.9 (63.9-82.3) | 245 | 223x | local GPU |
 
 ### Pre-registered hypotheses
 
@@ -38,29 +37,28 @@ Real-time factor = audio seconds / wall-clock seconds (higher is faster).
 
 | Run | WER %, pre-registered normaliser | WER %, + ok/okay, alright, mum/mom (95% CI) | Medication-name recall % (95% CI) | Medication mentions | Other clinical-term recall % |
 |---|---:|---|---|---:|---:|
-| local_large-v3-turbo_vad-on | 13.5 | 11.3 (10.4-12.4) | 75.4 (67.0-85.0) | 175 | 94.9 |
-| local_large-v3-turbo_vad-on_ctx-meds | 15.1 | 13.2 (11.7-14.8) | 92.0 (88.1-96.5) | 175 | 93.9 |
-| local_large-v3-turbo_vad-on_ctx-meds-mismatched | 15.4 | 13.4 (12.3-14.6) | 77.1 (67.8-86.7) | 175 | 93.4 |
-| local_large-v3-turbo_vad-on_ctx-mismatched | 14.5 | 12.5 (11.3-14.0) | 74.3 (65.5-83.3) | 175 | 94.7 |
+| local_large-v3-turbo_vad-on | 13.5 | 11.3 (10.4-12.3) | 75.4 (66.5-84.8) | 175 | 94.9 |
+| local_large-v3-turbo_vad-on_ctx-meds | 15.1 | 13.2 (11.8-14.7) | 92.0 (88.1-96.2) | 175 | 93.9 |
+| local_large-v3-turbo_vad-on_ctx-meds-mismatched | 15.4 | 13.4 (12.3-14.6) | 77.1 (67.8-87.1) | 175 | 93.4 |
+| local_large-v3-turbo_vad-on_ctx-mismatched | 14.5 | 12.5 (11.3-14.0) | 74.3 (65.5-83.7) | 175 | 94.7 |
 | local_large-v3-turbo_vad-on_ctx-own | 14.6 | 12.6 (11.4-13.9) | 73.7 (65.0-82.4) | 175 | 94.2 |
-| local_small.en_vad-off_seq | 15.8 | 13.5 (12.5-14.6) | 53.1 (38.5-67.4) | 175 | 90.6 |
-| local_small.en_vad-on | 14.8 | 12.8 (11.9-13.9) | 53.1 (39.2-67.0) | 175 | 93.3 |
-| local_small.en_vad-on_seq | 14.4 | 12.3 (11.5-13.1) | 53.7 (39.5-68.0) | 175 | 92.0 |
-| local_tiny.en_vad-on | 20.4 | 18.4 (17.0-19.8) | 30.3 (18.0-44.0) | 175 | 78.0 |
+| local_small.en_vad-off_seq | 15.8 | 13.5 (12.4-14.6) | 53.1 (38.6-67.4) | 175 | 90.6 |
+| local_small.en_vad-on | 14.8 | 12.8 (11.8-13.9) | 53.1 (39.7-67.1) | 175 | 93.3 |
+| local_small.en_vad-on_seq | 14.4 | 12.3 (11.5-13.2) | 53.7 (40.5-67.6) | 175 | 92.0 |
+| local_tiny.en_vad-on | 20.4 | 18.4 (17.0-19.7) | 30.3 (17.8-44.4) | 175 | 78.0 |
 
 ### Exploratory (amendment 1): hosted-model subset (10 consultations)
 
 | Run | WER %, pre-registered normaliser | WER %, + ok/okay, alright, mum/mom (95% CI) | Medication-name recall % (95% CI) | Medication mentions | Other clinical-term recall % |
 |---|---:|---|---|---:|---:|
-| groq_whisper-large-v3-turbo_vad-on | 15.2 | 13.2 (10.5-16.4) | 80.0 (63.5-96.1) | 45 | 96.0 |
-| groq_whisper-large-v3_vad-on | 15.3 | 13.3 (10.4-17.0) | 75.6 (59.5-91.7) | 45 | 94.5 |
-| local_large-v3-turbo_vad-on | 14.5 | 12.7 (9.9-16.3) | 75.6 (59.6-88.2) | 45 | 96.5 |
-| local_large-v3-turbo_vad-on_ctx-meds | 16.2 | 14.5 (10.3-19.8) | 91.1 (86.4-96.8) | 45 | 96.5 |
-| local_large-v3-turbo_vad-on_ctx-meds-mismatched | 15.4 | 13.7 (11.7-15.6) | 82.2 (67.7-94.6) | 45 | 96.0 |
-| local_large-v3-turbo_vad-on_ctx-mismatched | 16.5 | 14.8 (11.0-19.7) | 73.3 (58.6-87.5) | 45 | 96.0 |
-| local_large-v3-turbo_vad-on_ctx-own | 16.3 | 14.6 (10.9-18.7) | 73.3 (59.4-87.2) | 45 | 95.0 |
-| local_large-v3_vad-on | 16.1 | 14.9 (8.4-20.1) | 84.6 (66.7-100.0) | 13 | 96.7 |
-| local_small.en_vad-off_seq | 15.7 | 13.7 (11.2-15.7) | 57.8 (37.8-73.7) | 45 | 92.0 |
-| local_small.en_vad-on | 15.4 | 13.9 (10.7-17.5) | 62.2 (48.0-79.2) | 45 | 94.0 |
-| local_small.en_vad-on_seq | 14.4 | 12.6 (10.7-14.5) | 57.8 (42.9-73.9) | 45 | 94.0 |
-| local_tiny.en_vad-on | 21.4 | 19.9 (15.7-23.9) | 31.1 (9.7-53.0) | 45 | 83.5 |
+| groq_whisper-large-v3-turbo_vad-on | 15.2 | 13.2 (10.5-16.3) | 80.0 (63.9-100.0) | 45 | 96.0 |
+| groq_whisper-large-v3_vad-on | 15.3 | 13.3 (10.3-17.0) | 75.6 (59.5-92.7) | 45 | 94.5 |
+| local_large-v3-turbo_vad-on | 14.5 | 12.7 (9.9-16.3) | 75.6 (60.4-88.6) | 45 | 96.5 |
+| local_large-v3-turbo_vad-on_ctx-meds | 16.2 | 14.5 (10.3-19.9) | 91.1 (86.4-96.8) | 45 | 96.5 |
+| local_large-v3-turbo_vad-on_ctx-meds-mismatched | 15.4 | 13.7 (11.8-15.6) | 82.2 (68.4-94.6) | 45 | 96.0 |
+| local_large-v3-turbo_vad-on_ctx-mismatched | 16.5 | 14.8 (11.0-19.7) | 73.3 (58.6-87.1) | 45 | 96.0 |
+| local_large-v3-turbo_vad-on_ctx-own | 16.3 | 14.6 (10.9-18.7) | 73.3 (59.3-87.2) | 45 | 95.0 |
+| local_small.en_vad-off_seq | 15.7 | 13.7 (11.3-15.7) | 57.8 (38.9-73.9) | 45 | 92.0 |
+| local_small.en_vad-on | 15.4 | 13.9 (10.7-17.5) | 62.2 (47.5-80.6) | 45 | 94.0 |
+| local_small.en_vad-on_seq | 14.4 | 12.6 (10.8-14.3) | 57.8 (42.9-73.7) | 45 | 94.0 |
+| local_tiny.en_vad-on | 21.4 | 19.9 (15.7-24.3) | 31.1 (9.1-52.4) | 45 | 83.5 |

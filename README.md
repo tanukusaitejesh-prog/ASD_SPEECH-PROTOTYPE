@@ -8,14 +8,13 @@ Every experiment was written down in [`PREREG.md`](PREREG.md) and committed **be
 
 ## Findings
 
-**E1, all 57 consultations (114 channel recordings, about 15 hours of audio), local GPU:**
+**E1, all 57 consultations (114 channel recordings), local GPU.** Local `large-v3` does not fit a 4 GB GPU with batched decoding, so it is compared through Groq on the subset instead (see PREREG deviation).
 
 | Model | WER % (95% CI) | Patient / doctor WER % | Clinical-term recall % | Speed (x real time) |
 |---|---|---:|---:|---:|
 | `large-v3-turbo` | **13.5** (12.5-14.5) | 14.9 / 12.5 | **92.4** | 65x |
 | `small.en` | 14.8 (13.8-15.9) | 17.1 / 13.3 | 88.2 | 75x |
 | `tiny.en` | 20.4 (19.1-21.8) | 22.5 / 19.0 | 71.9 | 227x |
-<!-- LARGE-V3 ROW -->
 
 **Hosted subset (10 consultations):** Groq `whisper-large-v3` 15.3% WER (12.5-18.6) at $0.111 per audio hour; Groq `whisper-large-v3-turbo` 15.2% (12.7-18.2) at $0.040; the same turbo model locally 14.5% (11.8-17.8). All scores, S/D/I splits and intervals: [`results/e1_summary.md`](results/e1_summary.md).
 
